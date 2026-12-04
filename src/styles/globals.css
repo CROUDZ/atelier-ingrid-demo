@@ -1,0 +1,381 @@
+@import 'tailwindcss';
+
+/* ── Design tokens Tailwind v4 ───────────────────────────────
+   Direction « Carnet d'atelier » : papier patron, encre bleue
+   des repères de coupe, pêche et sauge du logo, brun de fil.
+   Les anciens noms (linen, charcoal, terracotta…) sont conservés
+   pour que le compte client et l'admin suivent la nouvelle palette.
+────────────────────────────────────────────────────────────── */
+@theme {
+  /* Palette de l'atelier */
+  --color-papier: #f5efe3; /* papier patron */
+  --color-kraft: #d8c19c; /* étiquettes, carton */
+  --color-encre: #2c3f8f; /* encre des repères, fil bleu */
+  --color-peche: #e59e78; /* fleurs du logo */
+  --color-sauge: #7d9470; /* feuilles du logo */
+  --color-fil: #33241b; /* brun de fil, texte */
+
+  /* Alias historiques (utilisés partout dans le site) */
+  --color-linen: #f5efe3;
+  --color-cream: #ede4d2;
+  --color-sand: #e4d4b8;
+  --color-tan: #cfb48c;
+  --color-terracotta: #b8653f;
+  --color-brown: #7a5238;
+  --color-charcoal: #33241b;
+  --color-text: #33241b;
+  --color-text-muted: #6e5a4a;
+  --color-text-light: #9a8573;
+  --color-border: #e1d5c1;
+  --color-border-dark: #c5b298;
+
+  /* Typographie */
+  --font-serif: var(--nf-display), 'Young Serif', Georgia, serif;
+  --font-sans: var(--nf-sans), 'Work Sans', system-ui, sans-serif;
+  --font-hand: var(--nf-hand), 'Reenie Beanie', cursive;
+  --font-mono: ui-monospace, monospace;
+}
+
+/* ── Base ────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-papier);
+    color: var(--color-text);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-peche);
+    color: var(--color-fil);
+  }
+
+  @media (max-width: 640px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px; /* Empêche le zoom auto sur iOS */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Textures ────────────────────────────────────────────────
+   Générées en SVG (feTurbulence) : aucun fichier image à charger.
+────────────────────────────────────────────────────────────── */
+.tex-papier {
+  background-color: var(--color-papier);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Papier patron : quadrillage centimétrique imprimé en encre pâle */
+.tex-patron {
+  background-color: var(--color-papier);
+  background-image:
+    linear-gradient(rgb(44 63 143 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(44 63 143 / 0.09) 1px, transparent 1px),
+    linear-gradient(rgb(44 63 143 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(44 63 143 / 0.035) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+}
+
+/* Kraft : carton des étiquettes */
+.tex-kraft {
+  background-color: var(--color-kraft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .09' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+/* Toile de lin brute : trame croisée */
+.tex-lin {
+  background-color: #e9dfcc;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgb(51 36 27 / 0.05) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(51 36 27 / 0.06) 0 1px,
+      transparent 1px 4px
+    );
+}
+
+/* ── Piqûre ──────────────────────────────────────────────────
+   Ligne de couture en pointillés, posée à l'intérieur d'un bloc.
+   --stitch : couleur du fil, --stitch-inset : marge de couture.
+────────────────────────────────────────────────────────────── */
+.stitched {
+  position: relative;
+  --stitch: rgb(51 36 27 / 0.45);
+  --stitch-inset: 8px;
+}
+.stitched::before {
+  content: '';
+  position: absolute;
+  inset: var(--stitch-inset);
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    repeating-linear-gradient(90deg, var(--stitch) 0 7px, transparent 7px 12px)
+      top / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, var(--stitch) 0 7px, transparent 7px 12px)
+      bottom / 100% 1.5px no-repeat,
+    repeating-linear-gradient(180deg, var(--stitch) 0 7px, transparent 7px 12px)
+      left / 1.5px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--stitch) 0 7px, transparent 7px 12px)
+      right / 1.5px 100% no-repeat;
+}
+
+/* Trait de piqûre horizontal (séparateur) */
+.stitch-line {
+  height: 1.5px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 7px,
+    transparent 7px 12px
+  );
+}
+
+/* Ligne de coupe : pointillés fins, ciseaux en bout de ligne */
+.cut-line {
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 6px
+  );
+}
+
+/* ── Boutons ─────────────────────────────────────────────────
+   Un bouton = un ruban de tissu cousu. Pas de majuscules.
+────────────────────────────────────────────────────────────── */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+}
+
+.btn-primary {
+  background-color: var(--color-encre);
+  color: var(--color-papier);
+  border: none;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.25) inset,
+    0 2px 0 #1d2a63;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed rgb(245 239 227 / 0.45);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.btn-primary:hover {
+  background-color: #23347a;
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-fil);
+  border: 1.5px solid var(--color-fil);
+}
+.btn-secondary:hover {
+  background-color: var(--color-fil);
+  color: var(--color-papier);
+}
+
+/* Lien souligné d'un point de couture */
+.link-stitch {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 5px,
+    transparent 5px 9px
+  );
+  background-size: 100% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  transition: color 0.2s ease;
+}
+.link-stitch:hover {
+  color: var(--color-encre);
+}
+
+/* ── Scrollbar discrète (webkit) ─────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-papier);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-kraft);
+  border-radius: 4px;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Focus accessible ────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px dashed var(--color-encre);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Conteneur standard ─────────────────────────────────────── */
+.container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .container-site {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ── Typographie ─────────────────────────────────────────────── */
+.font-display,
+.font-display-medium {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+.font-hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-sand) 25%,
+    var(--color-cream) 50%,
+    var(--color-sand) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Tracé au crayon : à poser sur un élément SVG avec pathLength="1" */
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.appear {
+  opacity: 0;
+  animation: appear 0.7s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
