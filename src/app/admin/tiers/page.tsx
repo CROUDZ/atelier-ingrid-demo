@@ -3,9 +3,12 @@ import { HiOutlineExternalLink } from 'react-icons/hi';
 export const metadata = { title: 'Services tiers' };
 
 // Les raccourcis vers les consoles des services que la boutique utilise.
-// Les services sont ceux cités dans l'étude de cas du portfolio ; en revanche
-// l'hébergeur et le registraire de la vraie boutique ne sont pas nommés ici,
-// ce sont des détails d'exploitation qui ne regardent que la cliente.
+//
+// Cette page est publique : elle ne nomme ni l'hébergeur ni le registraire de
+// la vraie boutique, et surtout aucun nom de variable d'environnement. Même
+// sans leur valeur, publier la liste des clés attendues revient à publier la
+// carte de ce qu'il faudrait voler. On décrit ce que fait chaque console, pas
+// comment elle est câblée.
 
 type Service = {
   name: string;
@@ -44,7 +47,7 @@ const SERVICES: Service[] = [
     name: 'Google Cloud Console',
     description: 'Connexion avec Google (OAuth)',
     detail:
-      'Identifiants OAuth 2.0, origines JavaScript autorisées et URI de redirection. Variables : GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET.',
+      'Identifiants OAuth 2.0, origines JavaScript autorisées et URI de redirection.',
     href: 'https://console.cloud.google.com',
     category: 'Authentification',
   },
@@ -76,7 +79,7 @@ const SERVICES: Service[] = [
     name: 'Mots de passe d’application Google',
     description: 'SMTP sortant (emails transactionnels)',
     detail:
-      'Génération et révocation du mot de passe d’application utilisé comme SMTP_PASS. La double authentification doit être active sur le compte.',
+      'Génération et révocation du mot de passe d’application qui sert à l’envoi SMTP. La double authentification doit être active sur le compte.',
     href: 'https://myaccount.google.com/apppasswords',
     category: 'Email',
   },
