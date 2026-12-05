@@ -128,7 +128,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {siteName}, boutique fictive. Site créé
             par{' '}
             <a
-              href="https://giovweb.com"
+              href="https://www.giovweb.fr"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-papier/80 transition-colors"

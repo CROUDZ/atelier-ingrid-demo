@@ -8,9 +8,9 @@ export const baseUrl =
 
 /** Le portfolio d'où vient cette démonstration. */
 export const portfolio = {
-  url: 'https://giovweb.com',
-  projectUrl: 'https://giovweb.com/projets/atelier-ingrid',
-  label: 'giovweb.com',
+  url: 'https://www.giovweb.fr',
+  projectUrl: 'https://www.giovweb.fr/projets/atelier-ingrid',
+  label: 'giovweb.fr',
 };
 
 /**
@@ -24,6 +24,6 @@ export const legal = {
   vat: 'aucune (boutique fictive)',
   address: 'aucune adresse réelle (boutique fictive)',
   publisher: 'Giovanni, développeur web indépendant',
-  publisherUrl: 'https://giovweb.com',
+  publisherUrl: 'https://www.giovweb.fr',
   host: 'Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis',
 };

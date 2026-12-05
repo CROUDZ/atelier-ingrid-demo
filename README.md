@@ -2,8 +2,8 @@
 
 Version publique, et volontairement amputée, de la boutique en ligne du dépôt
 privé [`CROUDZ/atelier-ingrid`](https://github.com/CROUDZ/atelier-ingrid).
-Elle sert de démonstration depuis le portfolio [giovweb.com](https://giovweb.com),
-sur `atelier.giovweb.com`.
+Elle sert de démonstration depuis le portfolio [giovweb.fr](https://www.giovweb.fr),
+sur `atelier.giovweb.fr`.
 
 ## Les règles de cette copie
 
@@ -60,11 +60,11 @@ Rien à provisionner : ni base, ni clé d'API.
 
    ```
    NEXT_PUBLIC_NAME="L'Atelier"
-   NEXT_PUBLIC_BASE_URL="https://atelier.giovweb.com"
+   NEXT_PUBLIC_BASE_URL="https://atelier.giovweb.fr"
    ```
 
-3. Ajouter le domaine `atelier.giovweb.com` au projet Vercel, puis créer chez
-   le registraire de `giovweb.com` l'enregistrement que Vercel affiche
+3. Ajouter le domaine `atelier.giovweb.fr` au projet Vercel, puis créer chez
+   le registraire de `giovweb.fr` l'enregistrement que Vercel affiche
    (un `CNAME` `atelier` vers `cname.vercel-dns.com`).
 
 ## Modifier la démonstration
