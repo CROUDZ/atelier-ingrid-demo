@@ -2,14 +2,14 @@ import type { NextConfig } from 'next';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
-// Le site ne charge rien d'extérieur, sauf les photos de démonstration
-// servies par Unsplash. 'unsafe-inline' reste nécessaire pour les scripts :
+// Le site ne charge rien d'extérieur : les photos des créations sont servies
+// depuis public/produits/. 'unsafe-inline' reste nécessaire pour les scripts :
 // Next.js injecte en ligne les données de chaque page.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com",
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   "connect-src 'self'",
   "frame-ancestors 'none'",
@@ -38,10 +38,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-
-  images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
-  },
 
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];

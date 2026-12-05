@@ -8,6 +8,7 @@ import {
   HiOutlineUser,
   HiOutlineMenuAlt3,
   HiOutlineX,
+  HiOutlineCog,
 } from 'react-icons/hi';
 import { useCartStore } from '@/lib/stores/cartStore';
 import { useEffect, useState } from 'react';
@@ -89,6 +90,17 @@ export default function Header() {
             >
               <HiOutlineUser className="w-4 h-4" />
               Connexion
+            </Link>
+
+            {/* Raccourci vers l'administration. Une vraie boutique ne
+                l'afficherait pas ; ici c'est une pièce de la démonstration
+                qu'on vient voir, d'où le pointillé du bandeau de démo. */}
+            <Link
+              href="/admin"
+              className="hidden md:flex items-center gap-1.5 mr-2 rounded-[3px] border border-dashed border-encre/45 px-3 py-1.5 text-[13px] text-encre transition-colors hover:bg-encre hover:text-papier"
+            >
+              <HiOutlineCog className="w-4 h-4" />
+              Administration
             </Link>
 
             {/* Panier */}

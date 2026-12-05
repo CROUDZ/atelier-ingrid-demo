@@ -38,8 +38,9 @@ export default function DemonstrationPage() {
           <p className="mt-6 max-w-[40rem] text-lg leading-relaxed text-text-muted">
             {siteName} est la copie publique d’une boutique en ligne que j’ai
             conçue et livrée à une cliente. Le nom, les créations, les prix et
-            les avis affichés ici sont fictifs : aucune information réelle, ni
-            sur la cliente, ni sur ses acheteuses, n’a été reprise.
+            les avis affichés ici sont fictifs, et les photos viennent d’une
+            banque d’images libres : aucune information réelle, ni sur la
+            cliente, ni sur ses acheteuses, n’a été reprise.
           </p>
         </div>
       </header>

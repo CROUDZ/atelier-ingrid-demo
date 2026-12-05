@@ -29,9 +29,6 @@ const categoryById = new Map(categories.map((c) => [c.id, c]));
 // le serveur et le navigateur.
 const CATALOGUE_DATE = new Date('2026-09-01T09:00:00.000Z');
 
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=crop`;
-
 type ProductSeed = {
   slug: string;
   name: string;
@@ -45,9 +42,10 @@ type ProductSeed = {
   leadTime: string;
   materials: string;
   dimensions: string;
-  // Identifiants de photos Unsplash. Sans photo, le site affiche un
-  // échantillon de tissu dessiné (src/components/atelier/FabricSwatch.tsx).
-  photos?: string[];
+  // Photos de la pièce, rangées sous public/produits/. Sans photo, le site
+  // affiche un échantillon de tissu dessiné
+  // (src/components/atelier/FabricSwatch.tsx).
+  photos?: { file: string; alt: string }[];
 };
 
 const seeds: ProductSeed[] = [
@@ -64,8 +62,14 @@ const seeds: ProductSeed[] = [
     materials: 'Lin lavé, fil de coton, doublure coton',
     dimensions: '20 × 15 cm',
     photos: [
-      'photo-1590874103328-eac38a683ce7',
-      'photo-1548036328-c9fa89d128fa',
+      {
+        file: 'pochette-lin-brodee-1.jpg',
+        alt: 'Pochette en lin naturel brodée d’abeilles, fermée par un zip.',
+      },
+      {
+        file: 'pochette-lin-brodee-2.jpg',
+        alt: 'Deux mains tiennent la pochette ouverte sur sa broderie florale.',
+      },
     ],
   },
   {
@@ -80,7 +84,16 @@ const seeds: ProductSeed[] = [
     leadTime: '5 à 7 jours ouvrés',
     materials: 'Toile de coton 340 g, fil polycoton',
     dimensions: '38 × 42 cm, anses 30 cm',
-    photos: ['photo-1544816565-aa8c1166648f'],
+    photos: [
+      {
+        file: 'tote-bag-coton-naturel-1.jpg',
+        alt: 'Cabas en toile de coton écrue, posé à plat, anses vers le haut.',
+      },
+      {
+        file: 'tote-bag-coton-naturel-2.jpg',
+        alt: 'Détail de la sangle d’une anse et de la couture rabattue du bord.',
+      },
+    ],
   },
   {
     slug: 'coussin-patchwork',
@@ -94,7 +107,16 @@ const seeds: ProductSeed[] = [
     leadTime: '1 à 2 semaines',
     materials: 'Coton, lin, tissus chinés',
     dimensions: '45 × 45 cm, housse seule',
-    photos: ['photo-1555041469-a586c61ea9bc'],
+    photos: [
+      {
+        file: 'coussin-patchwork-1.jpg',
+        alt: 'Coussin crème aux tissus terracotta appliqués, posé sur une malle.',
+      },
+      {
+        file: 'coussin-patchwork-2.jpg',
+        alt: 'Gros plan sur des chutes de tissus cousues les unes aux autres.',
+      },
+    ],
   },
   {
     slug: 'trousse-toilette-toile',
@@ -107,7 +129,12 @@ const seeds: ProductSeed[] = [
     leadTime: '3 à 4 jours ouvrés',
     materials: 'Coton imprimé, doublure enduite',
     dimensions: '22 × 12 × 8 cm',
-    photos: ['photo-1612817288484-6f916006741a'],
+    photos: [
+      {
+        file: 'trousse-toilette-toile-1.jpg',
+        alt: 'Trousse à fond plat en toile imprimée de feuillages, fermée par une glissière.',
+      },
+    ],
   },
   {
     slug: 'sac-a-tarte-reversible',
@@ -120,6 +147,12 @@ const seeds: ProductSeed[] = [
     leadTime: '4 à 6 jours ouvrés',
     materials: 'Coton enduit, anses en hêtre',
     dimensions: 'Plats jusqu’à 32 cm',
+    photos: [
+      {
+        file: 'sac-a-tarte-reversible-1.jpg',
+        alt: 'Un linge à rayures rouges rabattu sur un plat à tarte, prêt à être emporté.',
+      },
+    ],
   },
   {
     slug: 'chouchous-coton-lot-3',
@@ -133,6 +166,16 @@ const seeds: ProductSeed[] = [
     leadTime: '2 à 3 jours ouvrés',
     materials: 'Coton, élastique gainé',
     dimensions: 'Taille unique',
+    photos: [
+      {
+        file: 'chouchous-coton-lot-3-1.jpg',
+        alt: 'Trois chouchous en coton fleuri, vert, écru et rose, posés côte à côte.',
+      },
+      {
+        file: 'chouchous-coton-lot-3-2.jpg',
+        alt: 'Une pile de chouchous dans des tissus de couleurs différentes.',
+      },
+    ],
   },
   {
     slug: 'bavoir-serviette-brodes',
@@ -145,6 +188,12 @@ const seeds: ProductSeed[] = [
     leadTime: '1 semaine',
     materials: 'Éponge de coton, biais coton',
     dimensions: 'Bavoir 24 × 30 cm, serviette 35 × 35 cm',
+    photos: [
+      {
+        file: 'bavoir-serviette-brodes-1.jpg',
+        alt: 'Broderie fleurie ton sur ton sur un tissu écru, à côté d’un biais ourlé.',
+      },
+    ],
   },
   {
     slug: 'paniere-lin-rangement',
@@ -158,14 +207,20 @@ const seeds: ProductSeed[] = [
     leadTime: '1 à 2 semaines',
     materials: 'Lin épais, entoilage, fond cartonné',
     dimensions: '30 × 30 × 28 cm',
+    photos: [
+      {
+        file: 'paniere-lin-rangement-1.jpg',
+        alt: 'Panière en lin écru à bord rabattu, tenue par deux poignées en bois.',
+      },
+    ],
   },
 ];
 
-function toImages(slug: string, photos: string[] | undefined): ProductImage[] {
+function toImages(slug: string, photos: ProductSeed['photos']): ProductImage[] {
   return (photos ?? []).map((photo, i) => ({
     id: `${slug}-img-${i + 1}`,
-    url: unsplash(photo),
-    alt: null,
+    url: `/produits/${photo.file}`,
+    alt: photo.alt,
     position: i,
     productId: slug,
   }));

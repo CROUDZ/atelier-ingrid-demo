@@ -10,7 +10,9 @@ sur `atelier.giovweb.fr`.
 1. **Aucune donnée réelle.** Pas de nom, pas d'adresse, pas de logo, pas de
    photo, pas de client de la vraie boutique. Le nom, les créations, les prix,
    les avis et les mentions légales sont inventés ; le logo est redessiné en
-   SVG (`src/components/atelier/Logo.tsx`).
+   SVG (`src/components/atelier/Logo.tsx`) ; les photos des créations sont des
+   images libres d'Unsplash, recadrées en 1200 × 1500 et rangées sous
+   `public/produits/`.
 2. **Aucune base de données.** Le catalogue est écrit en dur dans
    `src/content/catalogue.ts`. Le site ne lit et n'écrit rien nulle part.
 3. **Tout ce qui demandait un serveur affiche le même message :**
@@ -70,7 +72,9 @@ Rien à provisionner : ni base, ni clé d'API.
 ## Modifier la démonstration
 
 - **Le catalogue** (créations, catégories, avis) : `src/content/catalogue.ts`.
-  Les pièces sans photo affichent un échantillon de tissu dessiné, c'est prévu.
+  Chaque photo y est nommée par son fichier de `public/produits/` et par son
+  texte alternatif. Une pièce sans photo affiche un échantillon de tissu
+  dessiné, c'est prévu (`src/components/atelier/FabricSwatch.tsx`).
 - **Le message d'indisponibilité** : `DEMO_MESSAGE` dans
   `src/components/demo/DemoNotice.tsx`.
 - **Le bandeau permanent** : `src/components/demo/DemoBanner.tsx`.
