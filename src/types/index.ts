@@ -61,3 +61,104 @@ export type CartItem = {
   imageUrl: string;
   slug: string;
 };
+
+// ── Administration ──────────────────────────────────────────────────────────
+// Ce que la base de données du site complet contient, et que la démonstration
+// écrit en dur dans src/content/admin.ts.
+
+export type OrderStatus =
+  'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+
+export type OrderItem = {
+  id: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+};
+
+export type Order = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  guestEmail: string | null;
+  phone: string | null;
+  address: string;
+  postalCode: string;
+  city: string;
+  notes: string | null;
+  status: OrderStatus;
+  paymentStatus: 'PAID' | 'PENDING' | 'REFUNDED';
+  paymentMethod: 'stripe' | 'paypal' | 'alma';
+  total: number;
+  discountAmount: number | null;
+  promoCode: string | null;
+  trackingNumber: string | null;
+  carrier: string | null;
+  labelUrl: string | null;
+  parcelPoint: string | null;
+  items: OrderItem[];
+  createdAt: Date;
+};
+
+export type ReturnStatus =
+  'PENDING' | 'APPROVED' | 'REJECTED' | 'LABEL_SENT' | 'RECEIVED' | 'REFUNDED';
+
+export type ReturnRequest = {
+  id: string;
+  orderId: string;
+  status: ReturnStatus;
+  reason: string;
+  adminNote: string | null;
+  returnCarrier: string | null;
+  returnTrackingNumber: string | null;
+  returnLabelUrl: string | null;
+  refundId: string | null;
+  createdAt: Date;
+};
+
+export type PromoCode = {
+  id: string;
+  code: string;
+  description: string | null;
+  type: 'PERCENTAGE' | 'FIXED';
+  value: number;
+  minOrderAmount: number | null;
+  maxUses: number | null;
+  usedCount: number;
+  expiresAt: Date | null;
+  active: boolean;
+  createdAt: Date;
+};
+
+export type AdminUser = {
+  id: string;
+  name: string | null;
+  email: string;
+  phone: string | null;
+  role: 'USER' | 'ADMIN';
+  emailVerified: Date | null;
+  createdAt: Date;
+  ordersCount: number;
+};
+
+export type RequestStatus =
+  'NEW' | 'REVIEWING' | 'ACCEPTED' | 'DECLINED' | 'COMPLETED';
+
+export type RequestMessage = {
+  id: string;
+  content: string;
+  isAdmin: boolean;
+  createdAt: string;
+};
+
+export type CustomRequest = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  status: RequestStatus;
+  description: string;
+  imageUrl: string | null;
+  createdAt: string;
+  messages: RequestMessage[];
+};

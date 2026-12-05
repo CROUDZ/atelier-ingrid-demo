@@ -18,16 +18,20 @@ sur `atelier.giovweb.fr`.
 3. **Tout ce qui demandait un serveur affiche le même message :**
    « Non disponible dans la version de démo, me contacter en cas de question. »
    (`src/components/demo/DemoNotice.tsx`). C'est le cas de la connexion, de
-   l'inscription, de l'espace client, de l'administration, du paiement et du
-   formulaire de contact.
+   l'inscription, de l'espace client, du paiement et du formulaire de contact.
+   L'administration, elle, est reprise en entier : ce sont les écrans du site
+   livré, remplis de l'instantané fictif de `src/content/admin.ts`. Seule
+   l'écriture est coupée — chaque bouton appelle `refuse()`
+   (`src/lib/stores/demoStore.ts`) et le bandeau `DemoWriteToast` dit pourquoi
+   rien n'est enregistré.
 4. **Aucune indexation.** `robots.txt` interdit tout, et l'en-tête
    `X-Robots-Tag` le répète : la démonstration ne doit pas faire doublon avec
    la vraie boutique dans les moteurs de recherche.
 
 Ce qui reste visitable : l'accueil, la boutique, les fiches produit, le filtre
 par catégorie, le panier (gardé dans le navigateur), les pages À propos,
-Contact et les pages légales. La page `/demonstration` explique tout ça aux
-visiteurs.
+Contact, les pages légales, et toute l'administration (`/admin`), accessible
+depuis l'en-tête. La page `/demonstration` explique tout ça aux visiteurs.
 
 ## Ce qui a été retiré du dépôt d'origine
 
@@ -38,7 +42,7 @@ visiteurs.
 | Stripe, PayPal, Alma                                    | aucun paiement, même en test                          |
 | Boxtal (points relais, étiquettes)                      | aucune expédition                                     |
 | Nodemailer                                              | aucun e-mail envoyé                                   |
-| Toutes les routes `/api` et l'administration            | rien à servir ni à administrer                        |
+| Toutes les routes `/api` et les écritures de l'admin    | rien à servir ni à enregistrer                        |
 | Les statistiques de fréquentation et le bandeau cookies | plus de traceur, donc plus de cookie à faire accepter |
 
 Il reste 8 dépendances d'exécution, aucun service tiers, aucun secret.
@@ -71,6 +75,10 @@ Rien à provisionner : ni base, ni clé d'API.
 
 ## Modifier la démonstration
 
+- **Les données de l'administration** (commandes, retours, comptes, codes
+  promo, demandes, statistiques) : `src/content/admin.ts`. Tout y est daté par
+  rapport à `DEMO_TODAY`, le « aujourd'hui » figé de la démonstration, pour que
+  l'instantané reste cohérent et identique à chaque build.
 - **Le catalogue** (créations, catégories, avis) : `src/content/catalogue.ts`.
   Chaque photo y est nommée par son fichier de `public/produits/` et par son
   texte alternatif. Une pièce sans photo affiche un échantillon de tissu

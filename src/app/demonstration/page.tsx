@@ -14,6 +14,7 @@ const working = [
   'L’accueil, la boutique et les fiches de chaque création.',
   'Le filtre par catégorie et le panier, gardé dans votre navigateur.',
   'Les pages À propos, Contact et les mentions légales.',
+  'L’administration en entier : tableau de bord, produits, commandes, retours, promotions, comptes, demandes, avis, e-mails et statistiques.',
   'La mise en page sur téléphone, tablette et ordinateur.',
 ];
 
@@ -21,7 +22,7 @@ const disabled = [
   'Créer un compte, se connecter, la double authentification.',
   'Passer commande et payer, par carte, PayPal ou en trois fois.',
   'L’espace client : commandes, retours, messagerie, parrainage.',
-  'L’administration : produits, commandes, avis, e-mails, statistiques.',
+  'Enregistrer quoi que ce soit depuis l’administration : les écrans sont là, les boutons disent pourquoi ils ne font rien.',
 ];
 
 export default function DemonstrationPage() {
@@ -100,8 +101,11 @@ export default function DemonstrationPage() {
               garde aucune donnée personnelle.
             </p>
             <p className="mt-5 max-w-[38rem] text-text-muted leading-relaxed">
-              Pour voir ces parties-là en fonctionnement, écrivez-moi : je les
-              montre volontiers, captures ou démonstration en direct.
+              L’administration fait exception : ses écrans sont ceux du site
+              livré, remplis d’un instantané inventé et écrit dans le code. Vous
+              pouvez la visiter entièrement, seule l’écriture est coupée. Pour
+              voir le reste en fonctionnement, écrivez-moi : je le montre
+              volontiers, captures ou démonstration en direct.
             </p>
           </div>
           <div className="lg:col-span-5 lg:justify-self-end flex flex-col gap-5">
